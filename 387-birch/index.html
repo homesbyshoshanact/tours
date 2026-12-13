@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>387 Birch Road, Fairfield | 3D model and renderings</title>
+<meta name="robots" content="noindex, nofollow">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-2TQ6D29V01"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag("js",new Date());gtag("config","G-2TQ6D29V01");</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* One visual world by choice: a pale studio backdrop behind a lit model. Layout: full-bleed stage, title top-left, controls floating at the bottom; a rendering opens over the model. */
+:root{
+  color-scheme: light;
+  --stage:#e9e7e2; --ink:#1d1c1a; --ink-soft:#5d5a54; --panel:rgba(255,255,255,.86); --line:rgba(29,28,26,.14);
+  --brass:#9a7a3c; --brass-ink:#6f5524;
+  --display:"Cormorant Garamond","Iowan Old Style","Palatino Linotype",Georgia,serif;
+  --body:"Figtree","Avenir Next","Segoe UI",system-ui,sans-serif;
+}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0}
+body{background:var(--stage);color:var(--ink);font-family:var(--body);font-size:14px;line-height:1.4;overflow:hidden}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+button{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--brass);outline-offset:2px}
+</style>
+</head>
+<body>
+
+<style>
+#stage{position:absolute;inset:0}
+#stage canvas{display:block;width:100%;height:100%;touch-action:none;cursor:grab}
+#stage canvas:active{cursor:grabbing}
+#labels{position:absolute;inset:0;pointer-events:none;overflow:hidden;transition:opacity .4s}
+:root:not([data-mode="model"]) #labels{opacity:0}
+:root:not([data-mode="model"]) #labels .lbl{pointer-events:none}
+.lbl{position:absolute;left:0;top:0;pointer-events:auto;cursor:pointer;text-align:center;white-space:nowrap;border:1px solid var(--line);padding:5px 12px 6px;border-radius:4px;background:var(--panel);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);box-shadow:0 2px 10px rgba(0,0,0,.14);transition:background .2s,color .2s,box-shadow .2s}
+.lbl b{display:block;font-family:var(--display);font-weight:600;font-size:16px;letter-spacing:.1em;text-transform:uppercase;line-height:1.15}
+.lbl span{display:block;font-size:11px;color:var(--ink-soft);font-variant-numeric:tabular-nums}
+.lbl i{display:block;font-style:normal;font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--brass-ink);margin-top:2px}
+.lbl:hover,.lbl:focus-visible,.lbl.hot{background:var(--ink);color:#fff;box-shadow:0 4px 16px rgba(0,0,0,.25)}
+.lbl:hover span,.lbl:focus-visible span,.lbl.hot span{color:rgba(255,255,255,.75)}
+.lbl:hover i,.lbl:focus-visible i,.lbl.hot i{color:#e4c98f}
+</style>
+<div id="stage" aria-label="Interactive 3D model"></div>
+<div id="labels"></div>
+<div id="load"><p>Building the model&hellip;</p></div>
+
+<style>
+#viewer{position:absolute;inset:0;display:grid;place-items:center;padding:92px 16px 118px;background:rgba(233,231,226,.94);opacity:0;pointer-events:none;transition:opacity .7s ease}
+#viewer.on{opacity:1;pointer-events:auto}
+.frame{position:relative;width:min(100%, calc((100vh - 226px) * 16 / 9));aspect-ratio:16/9;border-radius:4px;overflow:hidden;box-shadow:0 10px 40px rgba(0,0,0,.2);background:#d9d6d0}
+.frame img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;transition:opacity .45s}
+.frame img.hide{opacity:0}
+.cap{position:absolute;left:14px;bottom:14px;background:var(--panel);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-radius:4px;padding:7px 14px 8px;max-width:calc(100% - 28px)}
+.cap b{display:block;font-family:var(--display);font-weight:600;font-size:19px;letter-spacing:.1em;text-transform:uppercase;line-height:1.15}
+.cap span{display:block;font-size:12px;color:var(--ink-soft);font-variant-numeric:tabular-nums}
+.back{position:absolute;left:14px;top:14px;border:0;background:var(--panel);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-radius:4px;padding:9px 14px;cursor:pointer;font-weight:500}
+.nav{position:absolute;top:50%;transform:translateY(-50%);width:44px;height:44px;border:0;border-radius:50%;background:var(--panel);cursor:pointer;font-size:20px;line-height:1;display:grid;place-items:center}
+.nav.prev{left:12px}.nav.next{right:12px}
+.back:hover,.nav:hover{background:#fff}
+</style>
+<div id="viewer" aria-live="polite">
+  <div class="frame" id="frame">
+    <img id="shotA" class="hide" alt="" width="1600" height="900">
+    <img id="shotB" class="hide" alt="" width="1600" height="900">
+    <button type="button" class="back" id="back">&larr; 3D model</button>
+    <button type="button" class="nav prev" id="prev" aria-label="Previous view">&lsaquo;</button>
+    <button type="button" class="nav next" id="next" aria-label="Next view">&rsaquo;</button>
+    <div class="cap"><b id="capName"></b><span id="capNote"></span></div>
+  </div>
+</div>
+
+<style>
+.title{position:absolute;left:16px;top:14px;right:16px;display:flex;flex-wrap:wrap;align-items:flex-start;gap:8px 12px;pointer-events:none}
+.levels{pointer-events:auto;display:flex;gap:2px;background:var(--panel);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border:1px solid var(--line);border-radius:8px;padding:4px}
+.levels[hidden],.brand[hidden]{display:none}
+.levels button{border:0;background:transparent;border-radius:5px;padding:8px 13px;cursor:pointer;font-weight:500;white-space:nowrap}
+.levels button:hover{background:rgba(29,28,26,.07)}
+.levels button[aria-pressed="true"]{background:var(--ink);color:#fff}
+.plate{pointer-events:auto;background:var(--panel);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border:1px solid var(--line);border-radius:6px;padding:9px 16px 10px}
+.plate h1{margin:0;font-family:var(--display);font-weight:600;font-size:24px;letter-spacing:.14em;text-transform:uppercase;line-height:1.1}
+.plate p{margin:4px 0 0;font-size:11.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--ink-soft)}
+.plate p i{font-style:normal;color:var(--brass-ink)}
+</style>
+<header class="title">
+  <div class="plate">
+    <h1></h1>
+    <p><span id="levelName"></span> <i>&middot;</i> <span id="subtitle"></span></p>
+  </div>
+  <div class="levels" role="group" aria-label="Level">
+  </div>
+</header>
+
+<style>
+.dock{position:absolute;left:16px;right:16px;bottom:12px;display:flex;flex-direction:column;align-items:center;gap:7px;pointer-events:none}
+.dock > *{pointer-events:auto}
+.views{display:flex;gap:2px;max-width:100%;overflow-x:auto;background:var(--panel);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border:1px solid var(--line);border-radius:8px;padding:4px;scrollbar-width:none}
+.views button{border:0;background:transparent;border-radius:5px;padding:8px 13px;cursor:pointer;font-weight:500;white-space:nowrap}
+.views button:hover{background:rgba(29,28,26,.07)}
+.views button[aria-pressed="true"]{background:var(--ink);color:#fff}
+#hint{margin:0;font-size:12px;color:var(--ink-soft);background:var(--panel);border-radius:20px;padding:3px 12px;transition:opacity .4s}
+:root:not([data-mode="model"]) #hint{opacity:0}
+.note{margin:0;max-width:86ch;text-align:center;font-size:11px;line-height:1.45;color:var(--ink-soft);background:var(--panel);border-radius:6px;padding:5px 12px;text-wrap:balance}
+#load{position:absolute;inset:0;display:grid;place-items:center;background:var(--stage);font-family:var(--display);font-size:22px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-soft);transition:opacity .5s}
+:root[data-ready] #load{opacity:0;pointer-events:none}
+#fail{position:absolute;inset:0;display:grid;place-items:center;padding:24px;text-align:center;background:var(--stage)}
+#fail[hidden]{display:none}
+@media (max-width:640px){.plate h1{font-size:19px}.note{font-size:10px}.views button{padding:8px 10px}.lbl b{font-size:12px}.lbl span,.lbl i{display:none}.lbl{padding:3px 7px 4px}.cap b{font-size:15px}#viewer{padding:96px 8px 150px}.frame{width:100%}}
+</style>
+<div class="dock">
+  <p id="hint">Drag to turn the model. Scroll or pinch to zoom. Click a room to step inside.</p>
+  <nav class="views" id="views" aria-label="Views"></nav>
+  <p class="note"></p>
+</div>
+<style>
+/* Agent mark: bottom left on wide screens; top right where the bottom row needs the width; under the address on phones. */
+.brand{position:absolute;left:16px;bottom:12px;background:var(--panel);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border:1px solid var(--line);border-radius:6px;padding:11px 20px 10px;line-height:0}
+.brand img{display:block;height:64px;width:auto}
+.contact{margin-top:9px;padding-top:8px;border-top:1px solid var(--line);line-height:1.3;white-space:nowrap}
+.contact b{display:block;font-family:var(--display);font-weight:600;font-size:13.5px;letter-spacing:.12em;text-transform:uppercase;line-height:1.2;color:var(--ink)}
+.contact span{display:block;margin-top:3px;font-size:10.5px;letter-spacing:.13em;text-transform:uppercase;color:var(--ink-soft)}
+.contact a{color:inherit;text-decoration:none}
+.contact em{font-style:normal}
+.contact a:hover,.contact a:focus-visible{color:var(--ink);text-decoration:underline}
+/* the plate with the contact lines is wider than the logo alone: below 1440 px it would reach the view buttons, so it moves to the top right */
+@media (max-width:1439px){.brand{left:auto;bottom:auto;right:16px;top:14px;padding:9px 16px 8px}.brand img{height:46px}.contact{margin-top:7px;padding-top:6px}.contact b{font-size:12.5px}.contact span{font-size:10px}}
+/* between phone and desktop widths the level switch would run under the logo and contact plate: keep that corner clear so the switch drops to its own row */
+@media (min-width:701px) and (max-width:1040px){.title{padding-right:305px}}
+/* phones and small tablets: the logo sits under the level switch with the contact lines beside it, phone and website on separate lines */
+@media (max-width:700px){.brand{top:152px;padding:7px 12px 6px;display:flex;align-items:center;gap:10px}.brand img{height:34px}.contact{margin:0;padding:0 0 0 10px;border-top:0;border-left:1px solid var(--line)}.contact b{font-size:10.5px;letter-spacing:.08em}.contact span{font-size:9.5px;letter-spacing:.08em;margin-top:1px;line-height:1.35}.contact span a{display:block}.contact em{display:none}}
+/* while a rendering is open the plate goes back to the logo alone: with the contact lines it would cover a corner of the picture (phones have room, so they keep the lines) */
+@media (min-width:701px){body:has(#viewer.on) .brand .contact{display:none}}
+@media (max-width:350px){.brand{gap:8px;padding:6px 9px}.brand img{height:26px}.contact{padding-left:8px}.contact b{font-size:9.5px;letter-spacing:.04em}.contact span{font-size:9px;letter-spacing:.04em}}
+</style>
+<div class="brand"><img alt=""><div class="contact"><b>Shoshana Snyder, Realtor&reg;</b><span><a href="tel:+12033213502">203-321-3502</a><em> &middot; </em><a href="https://www.homesbyshoshana.net/">homesbyshoshana.net</a></span></div></div>
+<div id="fail" hidden><p>This model needs 3D graphics (WebGL), which this browser has turned off. Try a current version of Chrome, Safari, Edge or Firefox.</p></div>
+
+<script src="app.js"></script>
+</body>
+</html>
